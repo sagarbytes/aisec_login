@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIsec – Secure Login</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- otplib requirements for browser: buffer must be loaded before the main library -->
+  <script src="https://unpkg.com/@otplib/preset-browser@12.0.1/buffer.js"></script>
+  <script src="https://unpkg.com/@otplib/preset-browser@12.0.1/index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="login-container">
+    <h1 class="logo">AIsec</h1>
+    <p class="subtitle">Secure Access to your Dashboard</p>
+    
+    <form id="loginForm" class="login-form">
+      <div class="input-group">
+        <label for="username">Email or Username</label>
+        <input type="text" id="username" placeholder="name@company.com" required />
+      </div>
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="••••••••" required />
+      </div>
+      <button type="submit" class="btn-primary">Sign In</button>
+    </form>
+
+    <div id="totpSection" class="totp-section" style="display:none; margin-top:1rem;">
+      <h3>Two-Factor Authentication</h3>
+      <button id="generateQRBtn" class="btn-secondary">Generate Authenticator QR</button>
+      <div id="qrContainer" class="qr-container"></div>
+      <div class="input-group">
+        <label for="totpCode">Enter Authentication Code</label>
+        <input type="text" id="totpCode" placeholder="000000" maxlength="6" />
+      </div>
+      <button id="verifyTotpBtn" class="btn-primary">Verify Code</button>
+    </div>
+
+    <div class="divider">
+      <span>OR</span>
+    </div>
+
+    <!-- Microsoft login button removed -->
+    
+    <div id="status" class="status"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
